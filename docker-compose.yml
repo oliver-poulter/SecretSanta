@@ -1,0 +1,35 @@
+services:
+  secret-santa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: noel-atelier-secret-santa
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATA_DIR: /app/data
+      APP_BASE_URL: "${APP_BASE_URL:-}"
+      # Recommended: set a long random string in Portainer Stack environment variables.
+      # If left blank, a persistent secret is generated automatically in /app/data.
+      JWT_SECRET: "${JWT_SECRET:-}"
+      # Optional: pre-create the admin account on first boot (otherwise use the web setup screen)
+      ADMIN_NAME: "${ADMIN_NAME:-}"
+      ADMIN_EMAIL: "${ADMIN_EMAIL:-}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+      # Optional: SMTP email notifications (invites, draw alerts, nudges, anonymous Q&A)
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_PORT: "${SMTP_PORT:-587}"
+      SMTP_SECURE: "${SMTP_SECURE:-false}"
+      SMTP_USER: "${SMTP_USER:-}"
+      SMTP_PASS: "${SMTP_PASS:-}"
+      SMTP_FROM: "${SMTP_FROM:-}"
+      # Optional: Webhook URL (Discord, Slack, ntfy, Home Assistant, etc.)
+      WEBHOOK_URL: "${WEBHOOK_URL:-}"
+    volumes:
+      - secret_santa_data:/app/data
+
+volumes:
+  secret_santa_data:

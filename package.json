@@ -1,0 +1,24 @@
+{
+  "name": "noel-atelier-secret-santa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Noel Atelier — Luxury Secret Santa web application with admin groups, unique invite codes, wishlists, and anonymous Q&A.",
+  "scripts": {
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "node server/index.js",
+    "install:all": "npm install && npm --prefix client install"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^11.4.1"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
